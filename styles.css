@@ -1,0 +1,164 @@
+/* Minimal, clean styling for the lab */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+  /* subtle vertical gradient background */
+  background: linear-gradient(180deg, #f0f7ff 0%, #fafafa 60%);
+  color: #222;
+}
+
+/* Search input styling */
+#searchInput {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  min-width: 160px;
+}
+
+#searchInput:focus {
+  box-shadow: 0 0 0 3px rgba(30,144,255,0.08);
+  border-color: #1e90ff;
+}
+.container {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+header h1 { margin: 0 0 0.25rem; font-size: 2rem; }
+.subtitle { margin: 0 0 1rem; color: #555; }
+.add-task form {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 0.5rem;
+}
+#taskInput {
+  padding: 0.75rem 0.85rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+
+#dueInput {
+  padding: 0.75rem 0.85rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+}
+#addBtn, .secondary {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #222;
+  background: #222;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.secondary {
+  border-color: #888;
+  background: #fff;
+  color: #333;
+}
+.filters {
+  margin: 1rem 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+#filterGroup button {
+  border: 1px solid #ccc;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+#filterGroup button:hover {
+  /* subtle hover to indicate interactivity */
+  background: #f3f4f6;
+  transform: translateY(-1px);
+}
+#filterGroup button:active {
+  /* immediate press feedback */
+  transform: translateY(0);
+}
+#filterGroup button.active { border-color: #222; font-weight: 600; }
+
+/* highlight toggled by double-click (persistent until toggled again) */
+.highlight {
+  background: #ffa500; /* bright orange */
+  border-color: #ff8c00;
+  color: #000; /* black text */
+  font-weight: 600;
+}
+.list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+.task .left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.task .title {
+  line-height: 1.4;
+  word-break: break-word;
+}
+.task.done .title { text-decoration: line-through; color: #777; }
+
+/* Task with upcoming due date (not overdue) */
+.task.has-due-date:not(.overdue):not(.done) {
+  background: #ffa500; /* orange background */
+  border-left: 4px solid #ff8c00;
+}
+.task.has-due-date:not(.overdue):not(.done) .title {
+  color: #000; /* black text */
+  font-weight: 500;
+}
+.task.has-due-date:not(.overdue):not(.done) .due-date {
+  color: #000;
+  font-size: 0.85rem;
+  margin-left: 0.4rem;
+}
+
+/* Overdue task styling */
+.task.overdue {
+  background: #4c1a1a;
+  border-left: 4px solid #d32f2f;
+}
+.task.overdue .title {
+  color: #b71c1c;
+  font-weight: 500;
+}
+.task.overdue .due-date {
+  color: #d32f2f;
+  font-size: 0.85rem;
+  margin-left: 0.4rem;
+}
+
+.due-date {
+  font-size: 0.85rem;
+  color: #666;
+  margin-left: 0.4rem;
+}
+
+.task button.delete {
+  border: none;
+  background: transparent;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.status { margin-top: 0.5rem; color: #555; }
